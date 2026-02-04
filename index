@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Anniversary 💖</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Happy anniversary<br>my Indian princess 🌸</h1>
+
+    <form id="survey">
+      <h2>What do you want to do today?</h2>
+      <label><input type="radio" name="activity" value="Movies"> Movies</label>
+      <label><input type="radio" name="activity" value="Walk around lake"> Walk around lake</label>
+      <label><input type="radio" name="activity" value="Go to new bars"> Go to bars we’ve never been to</label>
+
+      <h2>What do you want to eat today?</h2>
+      <label><input type="radio" name="food" value="Indian"> Indian</label>
+      <label><input type="radio" name="food" value="Sit down restaurant"> Sit down restaurant</label>
+      <label><input type="radio" name="food" value="Weird Asian"> Weird Asian shit</label>
+
+      <h2>How do we end off the night?</h2>
+      <label><input type="radio" name="night" value="Drink outside & stargaze 👀"> Drink outside & look at the sky 👀</label>
+      <label><input type="radio" name="night" value="Smoke outside & stargaze 👀"> Smoke outside & look at the sky 👀</label>
+      <label><input type="radio" name="night" value="Both & see where the night goes 👀"> Both… and see where the night goes 👀</label>
+
+      <button type="submit">Send my answers 💕</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
