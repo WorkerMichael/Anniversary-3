@@ -2,35 +2,116 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Happy Anniversary 💖</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy anniversary my Indian princess</title>
+  <style>
+    :root{
+      --pink:#ffd6e7;
+      --pink-dark:#ff9fc6;
+      --card:#fff6fb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: radial-gradient(circle at 10% 10%, rgba(255,182,213,.35) 0 120px, transparent 120px),
+                  radial-gradient(circle at 90% 20%, rgba(255,182,213,.35) 0 140px, transparent 140px),
+                  radial-gradient(circle at 20% 80%, rgba(255,182,213,.35) 0 160px, transparent 160px),
+                  linear-gradient(180deg, #ffe3ef, #ffd1e6);
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .flowers::before, .flowers::after{
+      content:""; position:fixed; inset:0; pointer-events:none; background-repeat:repeat;
+      background-size:120px 120px;
+      background-image:url('https://svgshare.com/i/12bJ.svg'); /* subtle flower SVG tile */
+      opacity:.25;
+    }
+    .flowers::after{background-size:180px 180px; opacity:.18}
+    .card{
+      width:min(720px, 100%); background:var(--card); border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,.15);
+      padding:28px 24px 24px; position:relative; overflow:hidden;
+    }
+    h1{margin:.2em 0 .6em; text-align:center; color:#b3155e}
+    .q{margin:18px 0}
+    .q h3{margin:0 0 10px; color:#7a1241}
+    .opts{display:grid; gap:10px}
+    label{
+      background:white; border:2px solid #ffd1e6; border-radius:14px; padding:12px 14px; cursor:pointer;
+      transition:.15s; display:flex; gap:10px; align-items:center
+    }
+    input[type=radio]{accent-color:var(--pink-dark)}
+    label:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(255,159,198,.35)}
+    .actions{display:flex; gap:12px; justify-content:center; margin-top:18px}
+    button{
+      border:none; border-radius:999px; padding:12px 18px; font-weight:700; cursor:pointer
+    }
+    .primary{background:var(--pink-dark); color:#5b0b2b}
+    .ghost{background:transparent; border:2px dashed #ff9fc6; color:#7a1241}
+    .result{display:none; background:#fff; border-radius:16px; padding:16px; margin-top:16px}
+    footer{opacity:.6; text-align:center; margin-top:10px}
+  </style>
 </head>
-
-<body>
+<body class="flowers">
   <div class="card">
-    <h1>Happy anniversary<br>my Indian princess 🌸</h1>
+    <h1>Happy anniversary my Indian princess</h1>
 
     <form id="survey">
-      <h2>What do you want to do today?</h2>
-      <label><input type="radio" name="activity" value="Movies"> Movies</label>
-      <label><input type="radio" name="activity" value="Walk around lake"> Walk around lake</label>
-      <label><input type="radio" name="activity" value="Go to new bars"> Go to bars we’ve never been to</label>
+      <div class="q">
+        <h3>What do you want to do today?</h3>
+        <div class="opts">
+          <label><input type="radio" name="do" value="Movies" required /> A. Movies</label>
+          <label><input type="radio" name="do" value="Walk around lake" /> B. Walk around lake</label>
+          <label><input type="radio" name="do" value="New bars" /> C. Go to bars we’ve never been to</label>
+        </div>
+      </div>
 
-      <h2>What do you want to eat today?</h2>
-      <label><input type="radio" name="food" value="Indian"> Indian</label>
-      <label><input type="radio" name="food" value="Sit down restaurant"> Sit down restaurant</label>
-      <label><input type="radio" name="food" value="Weird Asian"> Weird Asian shit</label>
+      <div class="q">
+        <h3>What do you want to eat today?</h3>
+        <div class="opts">
+          <label><input type="radio" name="eat" value="Indian" required /> A. Indian</label>
+          <label><input type="radio" name="eat" value="Sit down restaurant" /> B. Sit down restaurant</label>
+          <label><input type="radio" name="eat" value="Weird Asian" /> C. Weird Asian</label>
+        </div>
+      </div>
 
-      <h2>How do we end off the night?</h2>
-      <label><input type="radio" name="night" value="Drink outside & stargaze 👀"> Drink outside & look at the sky 👀</label>
-      <label><input type="radio" name="night" value="Smoke outside & stargaze 👀"> Smoke outside & look at the sky 👀</label>
-      <label><input type="radio" name="night" value="Both & see where the night goes 👀"> Both… and see where the night goes 👀</label>
+      <div class="q">
+        <h3>How do we end off the night?</h3>
+        <div class="opts">
+          <label><input type="radio" name="end" value="Drinks + stargazing" required /> A. Drink outside and look at the sky</label>
+          <label><input type="radio" name="end" value="Smoke + stargazing" /> B. Smoke outside and look at the sky</label>
+          <label><input type="radio" name="end" value="Both + stargazing" /> C. Both drink and smoke outside and look at the sky</label>
+        </div>
+      </div>
 
-      <button type="submit">Send my answers 💕</button>
+      <div class="actions">
+        <button class="primary" type="submit">Send My Answers 💗</button>
+        <button class="ghost" type="button" onclick="resetForm()">Reset</button>
+      </div>
     </form>
+
+    <div id="result" class="result"></div>
+    <footer>3 months down, forever to go 🌸</footer>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const form = document.getElementById('survey');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const summary = `Answers:\n- What to do: ${data.get('do')}\n- What to eat: ${data.get('eat')}\n- End the night: ${data.get('end')}`;
+
+      // Show on page
+      result.style.display = 'block';
+      result.innerHTML = `<strong>Sent!</strong><pre style="white-space:pre-wrap">${summary}</pre>`;
+
+      // Email via mailto (20michael.reyes04@gmail.com)
+      const subject = encodeURIComponent('Anniversary Survey Answers');
+      const body = encodeURIComponent(summary);
+      window.location.href = `mailto:20michael.reyes04@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    function resetForm(){ form.reset(); result.style.display='none'; }
+  </script>
 </body>
 </html>
